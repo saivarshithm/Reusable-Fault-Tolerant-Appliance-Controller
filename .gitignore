@@ -1,0 +1,13 @@
+# Vivado temporary and cache directories
+.Xil/
+*.jou
+*.log
+*.backup.*
+*.str
+P030.cache/
+P030.hw/
+P030.ip_user_files/
+P030.sim/
+
+# Runs directory (intermediate synthesis & implementation files)
+P030.runs/
