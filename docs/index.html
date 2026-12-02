@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview — P030 Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-surface: #fafafa;
+      --bg-surface-hover: #f4f4f5;
+      --bg-code: #fafafa;
+      --bg-code-header: #f4f4f5;
+      --bg-pill: #ecfdf5;
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --border-subtle: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --brand: #059669;
+      --brand-hover: #047857;
+      --brand-soft: rgba(5, 150, 105, 0.08);
+      --brand-border: rgba(5, 150, 105, 0.22);
+      --info-bg: #f0f9ff;
+      --info-border: #bae6fd;
+      --info-text: #0369a1;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #b45309;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --header-h: 60px;
+      --sidebar-w: 268px;
+      --toc-w: 228px;
+    }
+
+    html.dark {
+      --bg-body: #09090b;
+      --bg-sidebar: #09090b;
+      --bg-surface: #111114;
+      --bg-surface-hover: #18181b;
+      --bg-code: #111114;
+      --bg-code-header: #18181b;
+      --bg-pill: rgba(16, 185, 129, 0.12);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border-subtle: #27272a;
+      --border-strong: #3f3f46;
+      --brand: #10b981;
+      --brand-hover: #34d399;
+      --brand-soft: rgba(16, 185, 129, 0.1);
+      --brand-border: rgba(16, 185, 129, 0.25);
+      --info-bg: rgba(14, 165, 233, 0.08);
+      --info-border: rgba(14, 165, 233, 0.22);
+      --info-text: #38bdf8;
+      --warn-bg: rgba(245, 158, 11, 0.08);
+      --warn-border: rgba(245, 158, 11, 0.22);
+      --warn-text: #fbbf24;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      background: color-mix(in srgb, var(--bg-body) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 6px;
+      cursor: pointer;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--brand);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .version-badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    .topbar-center {
+      flex: 1;
+      max-width: 340px;
+      margin: 0 20px;
+    }
+
+    .search-trigger {
+      width: 100%;
+      height: 36px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .search-trigger:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-hover);
+    }
+
+    .search-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-body);
+      color: var(--text-muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .topnav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.15s;
+    }
+
+    .topnav-link:hover, .topnav-link.active {
+      color: var(--text-primary);
+    }
+
+    .topnav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      color: #ffffff;
+      background: var(--brand);
+      padding: 6px 12px;
+      border-radius: 7px;
+      transition: background-color 0.15s;
+    }
+
+    .topnav-cta:hover {
+      background: var(--brand-hover);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    /* Main Layout Grid */
+    .layout {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      min-height: calc(100vh - var(--header-h));
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      padding: 24px 16px 36px 24px;
+      border-right: 1px solid var(--border-subtle);
+      background: var(--bg-sidebar);
+    }
+
+    .sidebar-group {
+      margin-bottom: 22px;
+    }
+
+    .sidebar-group-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 0 10px 6px 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 450;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.12s, color 0.12s;
+    }
+
+    .sidebar-link:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .sidebar-link.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .sidebar-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+
+    .sidebar-link.active svg {
+      opacity: 1;
+      color: var(--brand);
+    }
+
+    /* Content Area */
+    .content-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      padding: 36px 40px 64px 40px;
+    }
+
+    .article {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .page-lead {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .article h2 {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-top: 38px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 84px;
+    }
+
+    .article h3 {
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-top: 26px;
+      margin-bottom: 10px;
+      scroll-margin-top: 84px;
+    }
+
+    .article p {
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .article ul, .article ol {
+      padding-left: 20px;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+
+    .article li {
+      margin-bottom: 6px;
+    }
+
+    .article li strong, .article p strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      color: var(--text-primary);
+    }
+
+    /* Feature Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0 28px 0;
+    }
+
+    .doc-card {
+      background: var(--bg-body);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-card:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-card-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+    }
+
+    .doc-card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .doc-card-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 20px 0;
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      border: 1px solid;
+    }
+
+    .callout-note {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-text);
+    }
+
+    .callout-tip {
+      background: var(--bg-pill);
+      border-color: var(--brand-border);
+      color: var(--brand);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout-body {
+      color: var(--text-secondary);
+    }
+
+    .callout-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: inherit;
+    }
+
+    /* Code Blocks */
+    .code-block {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 16px 0 22px 0;
+      background: var(--bg-code);
+    }
+
+    .code-header {
+      background: var(--bg-code-header);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-body);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .code-block pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-green {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    /* Steps Component */
+    .steps {
+      margin: 20px 0 28px 0;
+      padding-left: 14px;
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .step {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .step-num {
+      position: absolute;
+      left: -26px;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    /* Prev / Next Pagination */
+    .pagination {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .page-nav-btn {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .page-nav-btn:hover {
+      border-color: var(--brand);
+      background: var(--bg-surface);
+    }
+
+    .page-nav-btn.next {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .page-nav-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .page-nav-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Right TOC */
+    .toc {
+      width: var(--toc-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100vh - var(--header-h));
+      overflow-y: auto;
+      padding: 36px 20px 36px 8px;
+    }
+
+    .toc-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .toc-link {
+      display: block;
+      padding-left: 12px;
+      margin-left: -1px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-left: 2px solid transparent;
+      transition: color 0.12s, border-color 0.12s;
+    }
+
+    .toc-link:hover {
+      color: var(--text-primary);
+    }
+
+    .toc-link.active {
+      color: var(--brand);
+      border-left-color: var(--brand);
+      font-weight: 500;
+    }
+
+    /* Search Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .search-modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-body);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+    }
+
+    .search-results {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .search-result-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .search-result-item:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .search-result-cat {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .search-result-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .toc { display: none; }
+    }
+
+    @media (max-width: 860px) {
+      .mobile-menu-btn { display: grid; place-items: center; }
+      .topbar-center, .topnav-link { display: none; }
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        top: var(--header-h);
+        z-index: 45;
+        transition: left 0.2s ease;
+        box-shadow: var(--shadow-md);
+      }
+      .sidebar.open { left: 0; }
+      .content-wrap { padding: 24px 20px 48px 20px; }
+      .card-grid { grid-template-columns: 1fr; }
+      .pagination { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Toggle Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="brand-link" href="#overview" onclick="navigate('overview'); return false;">
+        <span class="brand-logo">P30</span>
+        <span>P030 Docs</span>
+      </a>
+      <span class="version-badge">Basys 3</span>
+    </div>
+
+    <div class="topbar-center">
+      <button class="search-trigger" onclick="openSearch()">
+        <span class="search-trigger-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search documentation...</span>
+        </span>
+        <span class="kbd">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <a class="topnav-link active" href="#overview" onclick="navigate('overview'); return false;">Docs</a>
+      <a class="topnav-link" href="#hardware-demo" onclick="navigate('hardware-demo'); return false;">Demo Guide</a>
+      <a class="topnav-link" href="#timing-metrics" onclick="navigate('timing-metrics'); return false;">Metrics</a>
+      <a class="topnav-cta" href="https://github.com/saivarshithm/Reusable-Fault-Tolerant-Appliance-Controller" target="_blank" rel="noopener">GitHub</a>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Dark Mode" title="Toggle theme">
+        <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Get Started</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link active" data-page="overview" onclick="navigate('overview')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Overview
+          </a></li>
+          <li><a class="sidebar-link" data-page="quickstart" onclick="navigate('quickstart')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Quickstart
+          </a></li>
+          <li><a class="sidebar-link" data-page="controls" onclick="navigate('controls')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h.01"/><path d="M10 12h.01"/><path d="M14 12h.01"/><path d="M18 12h.01"/></svg>
+            Board Controls &amp; I/O
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Architecture</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" data-page="safety-shell" onclick="navigate('safety-shell')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Reusable Safety Shell
+          </a></li>
+          <li><a class="sidebar-link" data-page="washing-machine" onclick="navigate('washing-machine')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+            Washing Machine FSM
+          </a></li>
+          <li><a class="sidebar-link" data-page="water-heater" onclick="navigate('water-heater')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+            Water Heater FSM
+          </a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Implementation</div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" data-page="timing-metrics" onclick="navigate('timing-metrics')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            Synthesis &amp; Timing
+          </a></li>
+          <li><a class="sidebar-link" data-page="hardware-demo" onclick="navigate('hardware-demo')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M20 15h2"/></svg>
+            Hardware Demo Guide
+          </a></li>
+          <li><a class="sidebar-link" data-page="files" onclick="navigate('files')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            RTL File Reference
+          </a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="content-wrap">
+      <article class="article" id="article-content">
+        <!-- Rendered dynamically by JS -->
+      </article>
+    </main>
+
+    <!-- Right On-This-Page TOC -->
+    <aside class="toc" id="toc">
+      <div class="toc-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        On this page
+      </div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+
+  <!-- Command-K Search Modal -->
+  <div class="modal-backdrop" id="search-modal" onclick="if(event.target===this) closeSearch()">
+    <div class="search-modal">
+      <div class="search-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search-input" id="search-input" type="text" placeholder="Search P030 docs..." oninput="renderSearchResults(this.value)" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = {
+      overview: {
+        eyebrow: "Get Started",
+        title: "Overview",
+        lead: "P030 is a reusable, hardware-enforced fault-tolerant appliance controller implemented in synthesizable Verilog for the Digilent Basys 3 (Artix-7 XC7A35T) FPGA.",
+        toc: [
+          { id: "why-p030", label: "Why P030?" },
+          { id: "how-it-works", label: "How It Works" },
+          { id: "key-capabilities", label: "Key Capabilities" },
+          { id: "quick-links", label: "Explore the Architecture" }
+        ],
+        html: `
+          <div class="card-grid">
+            <div class="doc-card" onclick="navigate('quickstart')">
+              <div class="doc-card-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="doc-card-title">Quickstart</div>
+              <div class="doc-card-desc">Run the unified Vivado behavioral simulation or program the Basys 3 bitstream in minutes.</div>
+            </div>
+            <div class="doc-card" onclick="navigate('safety-shell')">
+              <div class="doc-card-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="doc-card-title">Reusable Safety Shell</div>
+              <div class="doc-card-desc">Explore 2-of-3 sensor voting, 64-bit watchdogs, and combinational output clamps.</div>
+            </div>
+            <div class="doc-card" onclick="navigate('hardware-demo')">
+              <div class="doc-card-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+              </div>
+              <div class="doc-card-title">Hardware Demo Guide</div>
+              <div class="doc-card-desc">Step-by-step physical switch, button, LED, and 7-segment walkthroughs.</div>
+            </div>
+            <div class="doc-card" onclick="navigate('timing-metrics')">
+              <div class="doc-card-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </div>
+              <div class="doc-card-title">Synthesis &amp; Timing</div>
+              <div class="doc-card-desc">Verified 100 MHz timing closure (+4.599 ns WNS) and 2.74% Artix-7 LUT usage.</div>
+            </div>
+          </div>
+
+          <h2 id="why-p030">Why P030?</h2>
+          <p>Traditional appliance controllers hardcode safety checks directly inside product-specific state machines or firmware loops. When a door contact bounces, a temperature sensor disconnects, or an acknowledgment signal stalls, duplicated safety logic often misses edge cases and risks energizing hazardous actuators.</p>
+          <p><strong>P030</strong> solves this by decoupling <strong>appliance sequencing</strong> from a shared, reusable <strong>fault-tolerance shell</strong>. Both a Washing Machine controller and a Water Heater controller operate on the exact same FPGA safety primitives.</p>
+
+          <h2 id="how-it-works">How It Works</h2>
+          <p>Every physical input passes through dual-flip-flop synchronization and debouncing before entering a 2-of-3 majority voter. Appliance FSMs express control intent, while independent combinational safety gates enforce hardware invariants before any signal reaches the output pins.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>architecture-flow.txt</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre>Physical Switches / Buttons (Basys 3)
+  └─▶ input_sync (2-FF) + debounce (10 ms)
+        └─▶ sensor_voter (2-of-3 majority + 3-cycle settle)
+              └─▶ Appliance FSM (Washing Machine / Water Heater)
+                    └─▶ Combinational Safe Output Clamp (&lt; 10 ns)
+                          └─▶ Physical LEDs + 4-Digit 7-Segment Display</pre>
+          </div>
+
+          <h2 id="key-capabilities">Key Capabilities</h2>
+          <ul>
+            <li><strong>Triple Sensor Redundancy:</strong> 2-of-3 majority voting masks single-sensor failures and flags multi-sensor disagreements immediately.</li>
+            <li><strong>Zero-Latency Safety Clamps:</strong> Combinational hardware gates force motor and heater commands to <span class="inline-code">0</span> within nanoseconds of a fault—without waiting for a clock edge.</li>
+            <li><strong>Supervisory Watchdogs:</strong> 64-bit hardware timers detect missing lock acknowledgments or stalled heating progress pulses.</li>
+            <li><strong>Persistent Evidence Logging:</strong> Circular fault logger retains fault counts across manual recovery (<span class="inline-code">BTNU</span>) until a full system reset (<span class="inline-code">BTNC</span>).</li>
+          </ul>
+
+          <div class="callout callout-tip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <div class="callout-body">
+              <div class="callout-title">Unified Verification Sign-off</div>
+              The integrated self-checking testbench (<span class="inline-code">tb_p030_basys3.v</span>) passes <strong>23/23 automated assertions</strong> with 0 errors across Washing Machine, Water Heater, Invalid Mode, and 7-segment display checks in a single simulation run.
+            </div>
+          </div>
+
+          <h2 id="quick-links">Explore the Architecture</h2>
+          <p>Use the sidebar to jump directly to the <a href="#controls" onclick="navigate('controls');return false;" style="color:var(--brand);font-weight:500;">Board Controls &amp; I/O</a> mapping, inspect the <a href="#washing-machine" onclick="navigate('washing-machine');return false;" style="color:var(--brand);font-weight:500;">Washing Machine</a> and <a href="#water-heater" onclick="navigate('water-heater');return false;" style="color:var(--brand);font-weight:500;">Water Heater</a> state machines, or follow the <a href="#hardware-demo" onclick="navigate('hardware-demo');return false;" style="color:var(--brand);font-weight:500;">Hardware Demo Guide</a>.</p>
+        `
+      },
+
+      quickstart: {
+        eyebrow: "Get Started",
+        title: "Quickstart",
+        lead: "Clone the repository, run the unified Vivado behavioral simulation, or generate and program the Basys 3 bitstream.",
+        toc: [
+          { id: "prerequisites", label: "Prerequisites" },
+          { id: "run-simulation", label: "Run Unified Simulation" },
+          { id: "build-bitstream", label: "Synthesize & Build Bitstream" },
+          { id: "program-fpga", label: "Program the Basys 3" }
+        ],
+        html: `
+          <h2 id="prerequisites">Prerequisites</h2>
+          <ul>
+            <li><strong>Hardware:</strong> Digilent Basys 3 FPGA Board (<span class="inline-code">xc7a35tcpg236-1</span>) and micro-USB cable.</li>
+            <li><strong>Software:</strong> AMD Vivado 2026.1 (or compatible Vivado Design Suite).</li>
+          </ul>
+
+          <h2 id="run-simulation">Run Unified Simulation</h2>
+          <p>Execute the automated batch simulation script to verify both the Washing Machine and Water Heater controllers together in one run:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>powershell</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre>vivado -mode batch -source run_tb.tcl</pre>
+          </div>
+          <p>Expected terminal output ends with <span class="inline-code">FINAL RESULT: PASS</span> after verifying all 23 self-checking assertions.</p>
+
+          <h2 id="build-bitstream">Synthesize &amp; Build Bitstream</h2>
+          <p>To run full synthesis, placement, routing, timing reports, and bitstream generation from scratch:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>powershell</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre>vivado -mode batch -source run_p030_flow.tcl</pre>
+          </div>
+
+          <h2 id="program-fpga">Program the Basys 3</h2>
+          <p>A pre-built, timing-clean bitstream is already included in the repository at <span class="inline-code">bitstream/p030_basys3_top.bit</span>.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-title">Connect Basys 3</div>
+              <p>Set the Basys 3 power jumper to USB and connect the board to your PC. Turn the power switch ON.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-title">Open Hardware Manager</div>
+              <p>Open Vivado &rarr; <strong>Open Hardware Manager</strong> &rarr; <strong>Open Target</strong> &rarr; <strong>Auto Connect</strong>.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-title">Program Device</div>
+              <p>Click <strong>Program Device</strong> and select <span class="inline-code">bitstream/p030_basys3_top.bit</span>.</p>
+            </div>
+          </div>
+        `
+      },
+
+      controls: {
+        eyebrow: "Get Started",
+        title: "Board Controls & I/O",
+        lead: "Complete physical pin mapping for Basys 3 slide switches, pushbuttons, status LEDs, and the 4-digit seven-segment display.",
+        toc: [
+          { id: "switches", label: "Slide Switches (SW7:0)" },
+          { id: "buttons", label: "Pushbuttons" },
+          { id: "leds", label: "Status LEDs (LD7:0)" },
+          { id: "seven-seg", label: "Seven-Segment Display" }
+        ],
+        html: `
+          <h2 id="switches">Slide Switches (SW7:0)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Switch</th><th>Washing Machine (<code>SW7:6 = 00</code>)</th><th>Water Heater (<code>SW7:6 = 01</code>)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>SW7, SW6</strong></td><td><span class="inline-code">00</span> — Selects Washing Machine</td><td><span class="inline-code">01</span> — Selects Water Heater</td></tr>
+                <tr><td><strong>SW3, SW2, SW1</strong></td><td>Door Contact Sensors (<span class="inline-code">111</span> = Closed)</td><td>Overtemp Sensors (<span class="inline-code">000</span> = Safe; 2-of-3 trips fault)</td></tr>
+                <tr><td><strong>SW0</strong></td><td>Motor Thermal Interlock (<span class="inline-code">0</span> = Normal)</td><td>Water Level OK (<span class="inline-code">1</span> = Safe; <span class="inline-code">0</span> = Dry-Run Block)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-warn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div class="callout-body">
+              <div class="callout-title">Mode Switching Note</div>
+              When switching from Washing Machine (<span class="inline-code">SW3:1 = 111</span>) to Water Heater, set <span class="inline-code">SW3:1 = 000</span> first. Leaving <span class="inline-code">SW3:1 = 111</span> in Water Heater mode immediately trips the 2-of-3 overtemperature voter.
+            </div>
+          </div>
+
+          <h2 id="buttons">Pushbuttons</h2>
+          <ul>
+            <li><strong>BTNC (Center, <span class="inline-code">btn[0]</span>):</strong> Active-low system reset (<span class="inline-code">rst_n = ~btn[0]</span>). Clears state and fault counter.</li>
+            <li><strong>BTNU (Up, <span class="inline-code">btn[1]</span>):</strong> Manual recovery from <span class="inline-code">SAFE_HOLD</span> after fault clearance.</li>
+            <li><strong>BTNL (Left, <span class="inline-code">btn[2]</span>):</strong> Start cycle command.</li>
+            <li><strong>BTNR (Right, <span class="inline-code">btn[3]</span>):</strong> Door lock acknowledgment (WM) or heating progress pulse (WH).</li>
+          </ul>
+
+          <h2 id="leds">Status LEDs (LD7:0)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>LED</th><th>Signal</th><th>Washing Machine Role</th><th>Water Heater Role</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>LD7</strong></td><td><span class="inline-code">heater_sel</span></td><td>OFF (WM selected)</td><td>ON (WH selected)</td></tr>
+                <tr><td><strong>LD6:LD4</strong></td><td><span class="inline-code">state_out[2:0]</span></td><td>3-bit FSM State</td><td>3-bit FSM State</td></tr>
+                <tr><td><strong>LD3</strong></td><td><span class="inline-code">fault_led</span></td><td>Fault Active</td><td>Fault Active</td></tr>
+                <tr><td><strong>LD2</strong></td><td><span class="inline-code">alarm_cmd</span></td><td>Emergency Alarm</td><td>Emergency Alarm</td></tr>
+                <tr><td><strong>LD1</strong></td><td><span class="inline-code">secondary_cmd</span></td><td>Motor Drive</td><td>Recirculation Pump</td></tr>
+                <tr><td><strong>LD0</strong></td><td><span class="inline-code">primary_cmd</span></td><td>Door Lock Solenoid</td><td>Heating Element</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="seven-seg">Seven-Segment Display</h2>
+          <p>Driven at ~763 Hz by <span class="inline-code">p030_7seg_basys3.v</span> across four active-low anodes:</p>
+          <ul>
+            <li><strong>AN3 (Leftmost):</strong> Mode (<span class="inline-code">0</span> = Washing Machine, <span class="inline-code">1</span> = Water Heater, <span class="inline-code">3</span> = Invalid).</li>
+            <li><strong>AN2:</strong> Active FSM State (<span class="inline-code">0</span>–<span class="inline-code">7</span>).</li>
+            <li><strong>AN1 &amp; AN0 (Rightmost):</strong> 8-bit hex fault count (<span class="inline-code">00</span> when clean).</li>
+          </ul>
+        `
+      },
+
+      "safety-shell": {
+        eyebrow: "Architecture",
+        title: "Reusable Safety Shell",
+        lead: "Shared hardware safety primitives that protect every connected appliance independent of its state machine.",
+        toc: [
+          { id: "voter", label: "2-of-3 Sensor Voter" },
+          { id: "watchdog", label: "Supervisory Watchdog" },
+          { id: "clamps", label: "Combinational Clamps" },
+          { id: "logger", label: "Circular Evidence Logger" }
+        ],
+        html: `
+          <h2 id="voter">2-of-3 Sensor Voter</h2>
+          <p>Implemented in <span class="inline-code">sensor_voter.v</span>, critical sensors are triplicated and evaluated using majority logic with a configurable <span class="inline-code">SETTLE_CYCLES = 3</span> filter to eliminate switch bounce and transition skew.</p>
+          <ul>
+            <li><strong>Single-sensor failure:</strong> Masked cleanly by the remaining two agreeing channels.</li>
+            <li><strong>Channel disagreement:</strong> Raises <span class="inline-code">mismatch_flag</span> after settling qualification, transitioning the FSM to <span class="inline-code">SAFE_HOLD</span>.</li>
+          </ul>
+
+          <h2 id="watchdog">Supervisory Watchdog</h2>
+          <p><span class="inline-code">watchdog.v</span> uses a 64-bit counter enabled only during critical supervised states (such as <span class="inline-code">LOCKING</span> or <span class="inline-code">HEATING</span>). On Basys 3 hardware, the timeout window is tuned to <strong>30 seconds</strong> (<span class="inline-code">3,000,000,000</span> cycles at 100 MHz) so human operators have ample time to press <span class="inline-code">BTNR</span>.</p>
+
+          <h2 id="clamps">Combinational Clamps</h2>
+          <p>Output safety does not wait for the next rising clock edge. Dedicated modules (<span class="inline-code">washing_machine_safe_outputs.v</span> and <span class="inline-code">water_heater_safe_outputs.v</span>) gate actuator requests in combinational logic:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span>verilog — safe output clamps</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre>// Washing Machine combinational clamp
+assign lock_cmd  = rst_n && !fault_active && lock_req;
+assign motor_cmd = rst_n && !fault_active && motor_req && door_closed_voted;
+assign alarm_cmd = rst_n && (fault_active || alarm_req);</pre>
+          </div>
+
+          <h2 id="logger">Circular Evidence Logger</h2>
+          <p><span class="inline-code">event_logger.v</span> maintains an 8-entry circular buffer (<span class="inline-code">LOG_DEPTH = 8</span>) recording state transitions and fault codes. Manual recovery (<span class="inline-code">BTNU</span>) clears the alarm and returns to <span class="inline-code">IDLE</span>, while preserving <span class="inline-code">fault_count</span> for diagnostic visibility.</p>
+        `
+      },
+
+      "washing-machine": {
+        eyebrow: "Architecture",
+        title: "Washing Machine FSM",
+        lead: "Deterministic door-locking, motor wash cycle, and safe-hold sequencing for Mode 00.",
+        toc: [
+          { id: "wm-states", label: "State Encoding" },
+          { id: "wm-timers", label: "Cycle & Watchdog Timers" },
+          { id: "wm-faults", label: "Fault & Recovery Rules" }
+        ],
+        html: `
+          <h2 id="wm-states">State Encoding</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>State</th><th>Outputs &amp; Behavior</th></tr></thead>
+              <tbody>
+                <tr><td><span class="inline-code">0 (000)</span></td><td><strong>IDLE</strong></td><td>Standby; lock and motor OFF.</td></tr>
+                <tr><td><span class="inline-code">1 (001)</span></td><td><strong>LOCKING</strong></td><td>Lock energized (<span class="inline-code">LD0</span> ON); watchdog active waiting for <span class="inline-code">BTNR</span>.</td></tr>
+                <tr><td><span class="inline-code">2 (010)</span></td><td><strong>LOCKED</strong></td><td>Door lock feedback confirmed; holds briefly before spinning.</td></tr>
+                <tr><td><span class="inline-code">3 (011)</span></td><td><strong>RUNNING</strong></td><td>Motor (<span class="inline-code">LD1</span>) and Lock (<span class="inline-code">LD0</span>) ON for wash cycle.</td></tr>
+                <tr><td><span class="inline-code">4 (100)</span></td><td><strong>UNLOCK_WAIT</strong></td><td>Motor OFF; lock held for 3s safe drum stop before returning to IDLE.</td></tr>
+                <tr><td><span class="inline-code">7 (111)</span></td><td><strong>SAFE_HOLD</strong></td><td>Fault lockup; actuators clamped to 0, alarm (<span class="inline-code">LD2</span>) and fault (<span class="inline-code">LD3</span>) ON.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="wm-timers">Cycle &amp; Watchdog Timers</h2>
+          <ul>
+            <li><strong>Wash Cycle Timer:</strong> 15 seconds (<span class="inline-code">WASH_CYCLE_LIMIT = 1_500_000_000</span>).</li>
+            <li><strong>Unlock Wait Timer:</strong> 3 seconds (<span class="inline-code">WASH_UNLOCK_LIMIT = 300_000_000</span>).</li>
+            <li><strong>Lock Watchdog:</strong> 30 seconds (<span class="inline-code">WASH_WD_LIMIT = 3_000_000_000</span>).</li>
+          </ul>
+
+          <h2 id="wm-faults">Fault &amp; Recovery Rules</h2>
+          <p>Opening the door (<span class="inline-code">SW3:1 != 111</span>) during <span class="inline-code">RUNNING</span> or letting the lock watchdog expire immediately traps the FSM in <span class="inline-code">SAFE_HOLD (7)</span>. Restore <span class="inline-code">SW3:1 = 111</span> and press <span class="inline-code">BTNU</span> to recover.</p>
+        `
+      },
+
+      "water-heater": {
+        eyebrow: "Architecture",
+        title: "Water Heater FSM",
+        lead: "Dry-heating interlock, timed heating, recirculation cooldown, and overtemperature protection for Mode 01.",
+        toc: [
+          { id: "wh-states", label: "State Encoding" },
+          { id: "wh-timers", label: "Heating & Cooldown Timers" },
+          { id: "wh-interlock", label: "Dry-Run & Overtemp Protection" }
+        ],
+        html: `
+          <h2 id="wh-states">State Encoding</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Code</th><th>State</th><th>Outputs &amp; Behavior</th></tr></thead>
+              <tbody>
+                <tr><td><span class="inline-code">0 (000)</span></td><td><strong>IDLE</strong></td><td>Standby (<span class="inline-code">LD7</span> ON); heater and pump OFF.</td></tr>
+                <tr><td><span class="inline-code">5 (101)</span></td><td><strong>HEATING</strong></td><td>Heater element (<span class="inline-code">LD0</span>) ON; requires <span class="inline-code">SW0 = 1</span> to enter.</td></tr>
+                <tr><td><span class="inline-code">6 (110)</span></td><td><strong>AT_TEMP</strong></td><td>Single-cycle transition state logging target temperature reached.</td></tr>
+                <tr><td><span class="inline-code">4 (100)</span></td><td><strong>COOLDOWN</strong></td><td>Heater OFF; recirculation pump (<span class="inline-code">LD1</span>) ON for 5 seconds.</td></tr>
+                <tr><td><span class="inline-code">7 (111)</span></td><td><strong>SAFE_HOLD</strong></td><td>Overtemp / watchdog / mismatch lockup; heater clamped OFF.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="wh-timers">Heating &amp; Cooldown Timers</h2>
+          <ul>
+            <li><strong>Heating Timer:</strong> 10 seconds (<span class="inline-code">HEAT_LIMIT = 1_000_000_000</span>).</li>
+            <li><strong>Cooldown Timer:</strong> 5 seconds (<span class="inline-code">HEATER_COOLDOWN_LIMIT = 500_000_000</span>).</li>
+            <li><strong>Watchdog Limit:</strong> 30 seconds (<span class="inline-code">HEATER_WD_LIMIT = 3_000_000_000</span>), ensuring normal 10s heating completes before watchdog intervention.</li>
+          </ul>
+
+          <h2 id="wh-interlock">Dry-Run &amp; Overtemp Protection</h2>
+          <p>Starting the heater requires <span class="inline-code">SW0 = 1</span> (water level OK). If two or more overtemperature sensors (<span class="inline-code">SW3:1</span>) go high during heating, <span class="inline-code">water_heater_safe_outputs.v</span> cuts <span class="inline-code">heater_cmd</span> immediately and latches <span class="inline-code">SAFE_HOLD</span>.</p>
+        `
+      },
+
+      "timing-metrics": {
+        eyebrow: "Implementation",
+        title: "Synthesis & Timing",
+        lead: "Post-route implementation metrics, timing closure, DRC sign-off, and verification results from Vivado 2026.1.",
+        toc: [
+          { id: "timing-closure", label: "Timing Closure" },
+          { id: "utilization", label: "Device Utilization" },
+          { id: "verification", label: "Verification Sign-off" }
+        ],
+        html: `
+          <h2 id="timing-closure">Timing Closure</h2>
+          <p>Targeted to the Artix-7 <span class="inline-code">xc7a35tcpg236-1</span> with a 10.000 ns (100 MHz) clock constraint on pin <span class="inline-code">W5</span>:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Timing Metric</th><th>Measured Value</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Worst Negative Slack (WNS)</strong></td><td><span class="inline-code">+4.599 ns</span></td><td><span class="badge-green">Met</span></td></tr>
+                <tr><td><strong>Total Negative Slack (TNS)</strong></td><td><span class="inline-code">0.000 ns</span></td><td><span class="badge-green">0 Violations</span></td></tr>
+                <tr><td><strong>Worst Hold Slack (WHS)</strong></td><td><span class="inline-code">+0.218 ns</span></td><td><span class="badge-green">Met</span></td></tr>
+                <tr><td><strong>Design Rule Checks (DRC)</strong></td><td>0 Errors, 0 Warnings</td><td><span class="badge-green">Clean Bitstream</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="utilization">Device Utilization</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Resource</th><th>Used</th><th>Available</th><th>Utilization</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Slice LUTs</strong></td><td>570</td><td>20,800</td><td>2.74%</td></tr>
+                <tr><td><strong>Slice Registers (FF)</strong></td><td>471</td><td>41,600</td><td>1.13%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="verification">Verification Sign-off</h2>
+          <p>The self-checking testbench <span class="inline-code">tb_p030_basys3.v</span> executes all checks in one unified Vivado simulator (<span class="inline-code">xsim</span>) pass:</p>
+          <ul>
+            <li><strong>23/23 Assertions Passed</strong> (0 Errors).</li>
+            <li>Covers Washing Machine cycle &amp; door fault, Water Heater cycle &amp; overtemp fault, Invalid Mode (<span class="inline-code">11</span>) trap, and 7-segment display driving.</li>
+          </ul>
+        `
+      },
+
+      "hardware-demo": {
+        eyebrow: "Implementation",
+        title: "Hardware Demo Guide",
+        lead: "Step-by-step physical test procedures for demonstrating normal operation and fault clamping on the Basys 3 board.",
+        toc: [
+          { id: "demo-wm", label: "Test A: Washing Machine" },
+          { id: "demo-wh", label: "Test B: Water Heater" },
+          { id: "demo-fault", label: "Test C: Fault Injection" }
+        ],
+        html: `
+          <h2 id="demo-wm">Test A: Washing Machine (Mode 00)</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-title">Configure &amp; Reset</div>
+              <p>Set <span class="inline-code">SW7:6 = 00</span>, <span class="inline-code">SW3:1 = 111</span> (door closed), <span class="inline-code">SW0 = 0</span>. Tap <span class="inline-code">BTNC</span>. Display shows <span class="inline-code">0000</span>.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-title">Start &amp; Acknowledge Lock</div>
+              <p>Press <span class="inline-code">BTNL</span> &rarr; display shows <span class="inline-code">0100</span> (<span class="inline-code">LD0</span> Lock ON). Press <span class="inline-code">BTNR</span> within 30s &rarr; transitions to <span class="inline-code">0300</span> (<span class="inline-code">LD1</span> Motor ON + <span class="inline-code">LD0</span> Lock ON).</p>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-title">Automatic Completion</div>
+              <p>After 15s wash, transitions to <span class="inline-code">0400</span> (3s unlock wait), then returns to <span class="inline-code">0000</span>.</p>
+            </div>
+          </div>
+
+          <h2 id="demo-wh">Test B: Water Heater (Mode 01)</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-title">Configure &amp; Reset</div>
+              <p>Set <span class="inline-code">SW7:6 = 01</span>, <span class="inline-code">SW3:1 = 000</span> (temp safe), <span class="inline-code">SW0 = 1</span> (water level OK). Tap <span class="inline-code">BTNC</span>. Display shows <span class="inline-code">1000</span> with <span class="inline-code">LD7</span> ON.</p>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-title">Start Heating &amp; Cooldown</div>
+              <p>Press <span class="inline-code">BTNL</span> &rarr; display shows <span class="inline-code">1500</span> (<span class="inline-code">LD0</span> Heater ON). After 10s, transitions to <span class="inline-code">1400</span> (<span class="inline-code">LD0</span> OFF, <span class="inline-code">LD1</span> Recirculation Pump ON for 5s), then returns to <span class="inline-code">1000</span>.</p>
+            </div>
+          </div>
+
+          <h2 id="demo-fault">Test C: Fault Injection &amp; Recovery</h2>
+          <ul>
+            <li><strong>Washer Door Fault:</strong> While in <span class="inline-code">0300</span> (RUNNING), flip <span class="inline-code">SW1</span> and <span class="inline-code">SW2</span> to <span class="inline-code">0</span>. Motor <span class="inline-code">LD1</span> cuts OFF instantly and display latches <span class="inline-code">0701</span> (<span class="inline-code">LD3</span> Fault, <span class="inline-code">LD2</span> Alarm).</li>
+            <li><strong>Heater Overtemp Fault:</strong> While in <span class="inline-code">1500</span> (HEATING), flip <span class="inline-code">SW1</span> and <span class="inline-code">SW2</span> to <span class="inline-code">1</span>. Heater <span class="inline-code">LD0</span> cuts OFF instantly and display latches <span class="inline-code">1701</span>.</li>
+            <li><strong>Manual Recovery:</strong> Restore switches to their safe positions and press <span class="inline-code">BTNU</span>. The controller returns to IDLE while preserving the <span class="inline-code">01</span> fault count.</li>
+          </ul>
+        `
+      },
+
+      files: {
+        eyebrow: "Implementation",
+        title: "RTL File Reference",
+        lead: "Complete directory structure and module breakdown of the P030 repository.",
+        toc: [
+          { id: "tree", label: "Repository Tree" },
+          { id: "module-summary", label: "Module Responsibilities" }
+        ],
+        html: `
+          <h2 id="tree">Repository Tree</h2>
+          <div class="code-block">
+            <div class="code-header">
+              <span>directory-layout</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre>P030/
+├── P030.xpr                              # Vivado 2026.1 Project File
+├── bitstream/p030_basys3_top.bit         # Pre-built FPGA Bitstream
+├── run_p030_flow.tcl                     # Batch Synthesis & Implementation
+├── run_tb.tcl                            # Batch Behavioral Simulation
+└── P030.srcs/
+    ├── constrs_1/new/p030_basys3.xdc     # 31-pin Basys 3 XDC + 100 MHz Clock
+    ├── sim_1/imports/tb/
+    │   ├── tb_p030_basys3.v              # Integrated Self-Checking Testbench
+    │   ├── tb_washing_machine.v          # Washing Machine Unit Testbench
+    │   └── tb_water_heater.v             # Water Heater Unit Testbench
+    └── sources_1/imports/rtl/
+        ├── p030_basys3_top.v             # Board-level Top Wrapper
+        ├── p030_top.v                    # Dual-Appliance Core Integrator
+        ├── p030_7seg_basys3.v            # 4-Digit 7-Segment Driver
+        ├── p030_assertions.v             # Safety Invariant Assertions
+        ├── input_sync.v                  # 2-FF Metastability Synchronizer
+        ├── debounce.v                    # 10 ms Pushbutton Debouncer
+        ├── sensor_voter.v                # 2-of-3 Majority Voter
+        ├── watchdog.v                    # 64-bit Supervisory Watchdog
+        ├── cycle_timer.v                 # 64-bit Operational Timer
+        ├── event_logger.v                # Circular Event & Fault Logger
+        ├── washing_machine_top.v         # Washer Wrapper
+        ├── washing_machine_fsm.v         # Washer FSM
+        ├── washing_machine_safe_outputs.v# Washer Combinational Clamp
+        ├── water_heater_top.v            # Heater Wrapper
+        ├── water_heater_fsm.v            # Heater FSM
+        └── water_heater_safe_outputs.v   # Heater Combinational Clamp</pre>
+          </div>
+
+          <h2 id="module-summary">Module Responsibilities</h2>
+          <p>Notice that all six core safety modules (<span class="inline-code">input_sync</span>, <span class="inline-code">debounce</span>, <span class="inline-code">sensor_voter</span>, <span class="inline-code">watchdog</span>, <span class="inline-code">cycle_timer</span>, and <span class="inline-code">event_logger</span>) are instantiated unmodified by both appliance tops.</p>
+        `
+      }
+    };
+
+    const PAGE_ORDER = [
+      "overview",
+      "quickstart",
+      "controls",
+      "safety-shell",
+      "washing-machine",
+      "water-heater",
+      "timing-metrics",
+      "hardware-demo",
+      "files"
+    ];
+
+    let currentPage = "overview";
+
+    function navigate(pageKey) {
+      if (!PAGES[pageKey]) pageKey = "overview";
+      currentPage = pageKey;
+      const page = PAGES[pageKey];
+
+      document.title = `${page.title} — P030 Documentation`;
+
+      // Update active sidebar link
+      document.querySelectorAll(".sidebar-link").forEach(el => {
+        el.classList.toggle("active", el.dataset.page === pageKey);
+      });
+
+      // Build prev/next pagination
+      const idx = PAGE_ORDER.indexOf(pageKey);
+      const prevKey = idx > 0 ? PAGE_ORDER[idx - 1] : null;
+      const nextKey = idx < PAGE_ORDER.length - 1 ? PAGE_ORDER[idx + 1] : null;
+
+      let paginationHtml = `<div class="pagination">`;
+      if (prevKey) {
+        paginationHtml += `
+          <div class="page-nav-btn prev" onclick="navigate('${prevKey}')">
+            <span class="page-nav-label">&larr; Previous</span>
+            <span class="page-nav-title">${PAGES[prevKey].title}</span>
+          </div>`;
+      } else {
+        paginationHtml += `<div></div>`;
+      }
+      if (nextKey) {
+        paginationHtml += `
+          <div class="page-nav-btn next" onclick="navigate('${nextKey}')">
+            <span class="page-nav-label">Next &rarr;</span>
+            <span class="page-nav-title">${PAGES[nextKey].title}</span>
+          </div>`;
+      }
+      paginationHtml += `</div>`;
+
+      // Render article
+      const article = document.getElementById("article-content");
+      article.innerHTML = `
+        <span class="eyebrow">${page.eyebrow}</span>
+        <h1 class="page-title">${page.title}</h1>
+        <p class="page-lead">${page.lead}</p>
+        ${page.html}
+        ${paginationHtml}
+        <footer class="doc-footer">
+          <span>P030 Reusable Fault-Tolerant Appliance Controller</span>
+          <span>Digilent Basys 3 &middot; XC7A35T</span>
+        </footer>
+      `;
+
+      // Render right TOC
+      const tocList = document.getElementById("toc-list");
+      tocList.innerHTML = page.toc.map((item, i) => `
+        <li><a class="toc-link ${i === 0 ? 'active' : ''}" href="#${item.id}" onclick="scrollToHeading('${item.id}'); return false;">${item.label}</a></li>
+      `).join("");
+
+      // Update URL hash & scroll top
+      if (window.location.hash !== `#${pageKey}`) {
+        history.replaceState(null, "", `#${pageKey}`);
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      // Close mobile sidebar if open
+      document.getElementById("sidebar").classList.remove("open");
+    }
+
+    function scrollToHeading(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+      document.querySelectorAll(".toc-link").forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
+      });
+    }
+
+    function copyCode(btn) {
+      const pre = btn.closest(".code-block").querySelector("pre");
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = "Copied";
+        setTimeout(() => btn.innerText = orig, 1500);
+      });
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle("dark");
+      html.classList.toggle("light", !isDark);
+      document.getElementById("theme-icon-sun").style.display = isDark ? "block" : "none";
+      document.getElementById("theme-icon-moon").style.display = isDark ? "none" : "block";
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function openSearch() {
+      document.getElementById("search-modal").classList.add("open");
+      const input = document.getElementById("search-input");
+      input.value = "";
+      renderSearchResults("");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSearch() {
+      document.getElementById("search-modal").classList.remove("open");
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const container = document.getElementById("search-results");
+      const matches = PAGE_ORDER.filter(key => {
+        const p = PAGES[key];
+        return !q || p.title.toLowerCase().includes(q) || p.lead.toLowerCase().includes(q) || p.eyebrow.toLowerCase().includes(q);
+      });
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13.5px;">No matching documentation pages found.</div>`;
+        return;
+      }
+
+      container.innerHTML = matches.map(key => {
+        const p = PAGES[key];
+        return `
+          <div class="search-result-item" onclick="navigate('${key}'); closeSearch();">
+            <span class="search-result-cat">${p.eyebrow}</span>
+            <span class="search-result-title">${p.title}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === "Escape") {
+        closeSearch();
+      }
+    });
+
+    // Scrollspy for right TOC
+    window.addEventListener("scroll", () => {
+      const tocItems = PAGES[currentPage]?.toc || [];
+      let activeId = tocItems[0]?.id;
+      for (const item of tocItems) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= 130) {
+          activeId = item.id;
+        }
+      }
+      if (activeId) {
+        document.querySelectorAll(".toc-link").forEach(a => {
+          a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
+        });
+      }
+    });
+
+    // Initial route
+    const initialHash = window.location.hash.replace("#", "");
+    navigate(PAGES[initialHash] ? initialHash : "overview");
+  </script>
+</body>
+</html>
