@@ -10,6 +10,8 @@
 
 Modern consumer appliances—such as industrial washing machines and water heaters—combine high-voltage heating elements, high-inertia spinning drums, and pressurized valves. When sensors fail or firmware hangs, the consequences can be dangerous.
 
+[Watch the controller demo (MP4, 69.3 MiB)](docs/media/p030-controller-demo.mp4).
+
 **P030** provides a modular, hardware-enforced safety framework in Verilog that demonstrates:
 - **Multi-layer fault tolerance:** 2-of-3 majority sensor voter with settling qualification.
 - **Supervisory Watchdog Timers:** Hardware monitoring of critical progress signals (door lock feedback, heating pulses).
@@ -60,6 +62,9 @@ P030/
 ├── P030.xpr                         # Vivado Project File
 ├── run_p030_flow.tcl                # Automated Synthesis & Implementation Script
 ├── run_tb.tcl                       # Automated Behavioral Simulation Script
+├── bitstream/p030_basys3_top.bit    # Basys 3 programming bitstream
+├── docs/index.html                  # Project documentation and hardware demo guide
+├── docs/media/p030-controller-demo.mp4  # Project demonstration video
 ├── P030.srcs/
 │   ├── constrs_1/new/
 │   │   └── p030_basys3.xdc          # Basys 3 Pin & Timing Constraints
