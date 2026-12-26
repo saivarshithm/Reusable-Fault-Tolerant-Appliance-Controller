@@ -10,6 +10,8 @@
 
 Modern consumer appliances—such as industrial washing machines and water heaters—combine high-voltage heating elements, high-inertia spinning drums, and pressurized valves. When sensors fail or firmware hangs, the consequences can be dangerous.
 
+[![Animated preview of the P030 appliance controller demo](docs/media/p030-controller-preview.gif)](https://raw.githubusercontent.com/saivarshithm/Reusable-Fault-Tolerant-Appliance-Controller/main/docs/media/p030-controller-demo.mp4)
+
 [Watch the controller demo (MP4, 69.3 MiB)](docs/media/p030-controller-demo.mp4).
 
 **P030** provides a modular, hardware-enforced safety framework in Verilog that demonstrates:
